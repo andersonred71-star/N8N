@@ -52,9 +52,9 @@ vi.mock('@/features/workflows/canvas/canvas.utils', () => {
 });
 
 vi.mock('./nodeCreator.utils', async (importOriginal) => {
-	const original = await importOriginal<typeof nodeCreatorUtils>();
+	const actual = await importOriginal();
 	return {
-		...original,
+		...(actual as object),
 		prepareCommunityNodeDetailsViewStack: vi.fn(),
 	};
 });
